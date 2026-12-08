@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạng Nguyên Robo-Racer — Tiếng Việt Lớp 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Particle Canvas for Nitro Sparks & Victory Fireworks -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Background Scenery -->
+  <div class="bg-scenery" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-cloud cloud-1"></div>
+    <div class="bg-cloud cloud-2"></div>
+    <div class="bg-cloud cloud-3"></div>
+  </div>
+
+  <!-- Top Navigation / HUD Bar -->
+  <header class="top-bar">
+    <div class="brand" id="btn-logo-home" title="Về trang chủ">
+      <div class="brand-badge">
+        <span class="badge-icon">🤖</span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">TRẠNG NGUYÊN <span class="accent-orange">ROBO-RACER</span></span>
+        <span class="brand-sub">Tiếng Việt Lớp 4 • Đường Đua Trí Tuệ</span>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill stat-driver" id="btn-edit-name" title="Đổi tên tay đua">
+        <span class="stat-icon">🏎️</span>
+        <span id="hud-player-name">Tay Đua Nhí</span>
+        <span class="edit-pencil">✎</span>
+      </div>
+      <div class="stat-pill stat-coins" title="Xu năng lượng dùng để mở khóa xe mới">
+        <span class="stat-icon">⚡</span>
+        <span id="hud-coins">0</span>
+        <span class="stat-unit">Xu</span>
+      </div>
+      <div class="stat-pill stat-stars" title="Tổng số sao đạt được">
+        <span class="stat-icon">⭐</span>
+        <span id="hud-stars">0</span>
+      </div>
+      <button class="icon-btn" id="btn-sound" title="Bật / Tắt âm thanh" aria-label="Bật tắt âm thanh">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ==================== SCREEN 1: HOME / LOBBY ==================== -->
+    <section id="screen-home" class="screen active">
+      <!-- Hero Showcase Banner with Live Animated Highway -->
+      <div class="hero-stage">
+        <div class="hero-sky-glow"></div>
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-tag">🏁 CHƯƠNG TRÌNH TIẾNG VIỆT LỚP 4</div>
+            <h1 class="hero-heading">Đua Xe Robot<br /><span class="gradient-text">Chinh Phục Trạng Nguyên!</span></h1>
+            <p class="hero-desc">
+              Trả lời đúng câu hỏi Tiếng Việt để kích hoạt động cơ <strong>Turbo Nitro</strong>, vượt chướng ngại vật và mở khóa những siêu xe Robot cực ngầu!
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg pulse-btn" id="btn-quick-exam">
+                <span>🏆</span> Thi Trạng Nguyên (300 điểm)
+              </button>
+              <button class="btn btn-secondary btn-lg" id="btn-open-garage">
+                <span>🔧</span> Gara Siêu Xe
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-mascot-wrap">
+              <div id="home-robot-container" class="robot-box"></div>
+              <div class="speech-bubble" id="home-speech">
+                Chào tay đua! Chọn một chặng đua bên dưới để xuất phát nào! 🚀
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Showcase Track -->
+        <div class="showcase-track">
+          <div class="track-skyline"></div>
+          <div class="track-road">
+            <div class="road-dashes"></div>
+          </div>
+          <div id="home-car-container" class="showcase-car"></div>
+        </div>
+      </div>
+
+      <!-- 4 Classic Trạng Nguyên Rounds Grid -->
+      <div class="section-header">
+        <h2>🚦 Chọn Chặng Đua Luyện Tập</h2>
+        <span class="section-hint">Hoàn thành mỗi chặng để nhận Xu ⚡ mở khóa Siêu Xe Robot!</span>
+      </div>
+
+      <div class="rounds-grid">
+        <!-- Round 1 -->
+        <article class="round-card card-blue" data-mode="speed">
+          <div class="round-badge">Chặng 1</div>
+          <div class="round-icon-wrap">🏎️</div>
+          <h3>Đua Tốc Độ</h3>
+          <p>Trắc nghiệm nhanh: Từ loại, Chính tả, Nhân hóa, So sánh & Thành ngữ lớp 4.</p>
+          <div class="round-meta">
+            <span class="meta-chip">10 câu hỏi</span>
+            <span class="meta-best" id="best-speed">Chưa đua</span>
+          </div>
+          <button class="btn btn-card">Xuất phát ➜</button>
+        </article>
+
+        <!-- Round 2 -->
+        <article class="round-card card-purple" data-mode="match">
+          <div class="round-badge">Chặng 2</div>
+          <div class="round-icon-wrap">⚡</div>
+          <h3>Ghép Cặp Robot</h3>
+          <p>Nối nhanh các cặp từ đồng nghĩa, trái nghĩa và thành ngữ giống bài Mèo Con.</p>
+          <div class="round-meta">
+            <span class="meta-chip">12 ô ghép</span>
+            <span class="meta-best" id="best-match">Chưa đua</span>
+          </div>
+          <button class="btn btn-card">Xuất phát ➜</button>
+        </article>
+
+        <!-- Round 3 -->
+        <article class="round-card card-orange" data-mode="build">
+          <div class="round-badge">Chặng 3</div>
+          <div class="round-icon-wrap">⚙️</div>
+          <h3>Lắp Ráp Động Cơ</h3>
+          <p>Sắp xếp các mảnh từ thành câu tục ngữ, câu văn hoàn chỉnh để khởi động xe.</p>
+          <div class="round-meta">
+            <span class="meta-chip">8 động cơ</span>
+            <span class="meta-best" id="best-build">Chưa đua</span>
+          </div>
+          <button class="btn btn-card">Xuất phát ➜</button>
+        </article>
+
+        <!-- Round 4 -->
+        <article class="round-card card-green" data-mode="obstacle">
+          <div class="round-badge">Chặng 4</div>
+          <div class="round-icon-wrap">🛡️</div>
+          <h3>Vượt Chướng Ngại</h3>
+          <p>Giải câu đố dân gian, tìm lỗi chính tả & đọc hiểu thơ văn để phá tan vật cản!</p>
+          <div class="round-meta">
+            <span class="meta-chip">8 chướng ngại</span>
+            <span class="meta-best" id="best-obstacle">Chưa đua</span>
+          </div>
+          <button class="btn btn-card">Xuất phát ➜</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: GARAGE ==================== -->
+    <section id="screen-garage" class="screen">
+      <div class="screen-top-row">
+        <button class="btn btn-ghost" id="btn-garage-back">⬅ Quay lại Đường Đua</button>
+        <h2>🔧 Gara Siêu Xe Robot</h2>
+        <div class="garage-balance">
+          Bạn đang có: <strong id="garage-coins">0</strong> ⚡ Xu
+        </div>
+      </div>
+
+      <div class="garage-grid" id="garage-list">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Game Top Bar -->
+      <div class="game-header">
+        <button class="btn btn-ghost btn-sm" id="btn-quit-game">✖ Thoát</button>
+        <div class="game-mode-title" id="game-mode-title">Chặng 1: Đua Tốc Độ</div>
+        <div class="game-metrics">
+          <div class="metric-box">
+            <span class="metric-label">Điểm</span>
+            <span class="metric-value" id="game-score">0</span>
+          </div>
+          <div class="metric-box streak-box" id="streak-box">
+            <span class="metric-label">Combo</span>
+            <span class="metric-value" id="game-streak">x1</span>
+          </div>
+          <div class="metric-box timer-box">
+            <span class="metric-label">Thời gian</span>
+            <span class="metric-value" id="game-timer">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ANIMATED RACE TRACK STAGE -->
+      <div class="race-stage" id="race-stage">
+        <div class="speed-lines" id="speed-lines"></div>
+        <div class="turbo-banner" id="turbo-banner">🔥 TURBO NITRO! 🔥</div>
+
+        <!-- Track Lanes -->
+        <div class="track-scenery-top">
+          <div class="stadium-lights"></div>
+          <div class="progress-text">
+            Tiến độ: <span id="track-step-text">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="track-asphalt">
+          <div class="track-lane lane-rival">
+            <div class="lane-label">BOT ĐỐI THỦ</div>
+            <div class="racer-entity" id="rival-car-wrap" style="left: 4%;"></div>
+          </div>
+          <div class="lane-divider"></div>
+          <div class="track-lane lane-player">
+            <div class="lane-label">XE CỦA BẠN</div>
+            <div class="racer-entity player-racer" id="player-car-wrap" style="left: 4%;"></div>
+            <div class="obstacle-prop" id="obstacle-prop" aria-hidden="true">🚧</div>
+          </div>
+          <div class="finish-line" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Main Gameplay Workspace: Robot Companion + Question Card -->
+      <div class="arena-body">
+        <!-- Left: Animated Robot Companion -->
+        <aside class="companion-panel">
+          <div id="game-robot-container" class="robot-box robot-game"></div>
+          <div class="companion-bubble" id="game-robot-speech">
+            Động cơ đã sẵn sàng! Chọn đáp án đúng để tăng tốc nhé!
+          </div>
+          <div class="nitro-meter-wrap">
+            <div class="nitro-label">
+              <span>⚡ Thanh Nitro</span>
+              <span id="nitro-percent">0%</span>
+            </div>
+            <div class="nitro-bar">
+              <div class="nitro-fill" id="nitro-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Dynamic Question / Activity Area -->
+        <div class="question-panel" id="question-panel">
+          <!-- Mode: Multiple Choice / Obstacle / Exam -->
+          <div id="view-mcq" class="game-view">
+            <div class="q-meta-row">
+              <span class="q-topic-badge" id="mcq-topic">Từ loại</span>
+              <span class="q-number" id="mcq-number">Câu 1 / 10</span>
+            </div>
+            <div class="q-prompt" id="mcq-prompt">Đang tải câu hỏi...</div>
+            <div class="mcq-options" id="mcq-options"></div>
+            <div class="feedback-box hidden" id="mcq-feedback">
+              <div class="feedback-title" id="mcq-feedback-title"></div>
+              <div class="feedback-explain" id="mcq-feedback-explain"></div>
+              <button class="btn btn-primary" id="btn-mcq-next">Câu tiếp theo ➜</button>
+            </div>
+          </div>
+
+          <!-- Mode: Matching Pairs (Ghép Cặp Robot) -->
+          <div id="view-match" class="game-view hidden">
+            <div class="q-meta-row">
+              <span class="q-topic-badge" id="match-topic">Ghép cặp từ trái nghĩa</span>
+              <span class="q-number" id="match-progress">Đã ghép: 0 / 6 cặp</span>
+            </div>
+            <p class="match-instruction">Chọn 2 ô năng lượng ghép đôi với nhau để sạc điện cho Robot!</p>
+            <div class="match-grid" id="match-grid"></div>
+          </div>
+
+          <!-- Mode: Sentence Builder (Lắp Ráp Động Cơ) -->
+          <div id="view-build" class="game-view hidden">
+            <div class="q-meta-row">
+              <span class="q-topic-badge" id="build-topic">Lắp ráp tục ngữ</span>
+              <span class="q-number" id="build-number">Động cơ 1 / 8</span>
+            </div>
+            <p class="build-hint" id="build-hint">Gợi ý: ...</p>
+
+            <!-- Target Assembly Slots -->
+            <div class="engine-slots-wrap">
+              <div class="engine-slots-label">⚙️ Khoang lắp ráp (bấm vào từ để tháo ra):</div>
+              <div class="engine-slots" id="build-slots"></div>
+            </div>
+
+            <!-- Source Word Parts -->
+            <div class="word-bank" id="build-bank"></div>
+
+            <div class="build-actions">
+              <button class="btn btn-ghost" id="btn-build-reset">↺ Xếp lại</button>
+              <button class="btn btn-primary" id="btn-build-check">⚡ Khởi động động cơ!</button>
+            </div>
+
+            <div class="feedback-box hidden" id="build-feedback">
+              <div class="feedback-title" id="build-feedback-title"></div>
+              <div class="feedback-explain" id="build-feedback-explain"></div>
+              <button class="btn btn-primary" id="btn-build-next">Động cơ tiếp theo ➜</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: VICTORY / PODIUM ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="podium-card">
+        <div class="podium-ribbon" id="result-title-badge">🏆 TRẠNG NGUYÊN SIÊU TỐC</div>
+        <h2 class="podium-heading" id="result-heading">Chúc mừng tay đua đã về đích!</h2>
+
+        <div class="podium-stage">
+          <div id="result-robot-container" class="robot-box"></div>
+          <div id="result-car-container" class="podium-car"></div>
+        </div>
+
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span class="res-label">Tổng điểm</span>
+            <span class="res-val" id="res-score">300</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">Chính xác</span>
+            <span class="res-val" id="res-accuracy">100%</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">Thời gian</span>
+            <span class="res-val" id="res-time">01:20</span>
+          </div>
+          <div class="res-stat res-coins">
+            <span class="res-label">Thưởng Xu</span>
+            <span class="res-val" id="res-coins">+50 ⚡</span>
+          </div>
+        </div>
+
+        <div class="podium-actions">
+          <button class="btn btn-primary btn-lg" id="btn-play-again">🔄 Đua Lại Chặng Này</button>
+          <button class="btn btn-secondary btn-lg" id="btn-result-garage">🔧 Vào Gara Xe</button>
+          <button class="btn btn-ghost btn-lg" id="btn-result-home">🏠 Về Trang Chủ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Name Edit Modal -->
+  <div class="modal-overlay hidden" id="name-modal">
+    <div class="modal-card">
+      <h3>🏎️ Nhập Tên Tay Đua Nhí</h3>
+      <p>Đặt biệt danh thật ngầu để ghi lên bảng vàng Trạng Nguyên nhé!</p>
+      <input type="text" id="input-player-name" maxlength="20" placeholder="Ví dụ: Siêu Nhân Minh" />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-cancel-name">Hủy</button>
+        <button class="btn btn-primary" id="btn-save-name">Lưu tên ✔</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="data.js"></script>
+  <script src="graphics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
